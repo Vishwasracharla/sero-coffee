@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sero Speciality Coffee, a multi-roaster café in Gachibowli">
+<meta property="og:description" content="Experimental coffees from rotating Indian and international roasters, poured on a Nuova Simonelli and by V60, in a tiny corner across from the park in Indira Nagar, Gachibowli.">
+<meta property="og:url" content="https://vishwasracharla.github.io/sero-coffee/">
+<meta property="og:image" content="https://vishwasracharla.github.io/sero-coffee/images/aero-800.jpg">
+<meta name="twitter:card" content="summary_large_image">
+  <title>Sero Speciality Coffee, a multi-roaster café in Gachibowli</title>
+  <meta name="description" content="Experimental coffees from rotating Indian and international roasters, poured on a Nuova Simonelli and by V60, in a tiny corner across from the park in Indira Nagar, Gachibowli.">
+  <meta name="theme-color" content="#f6efe3">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="images/japanese-1600.jpg" imagesrcset="images/japanese-800.jpg 800w, images/japanese-1600.jpg 1600w" imagesizes="100vw">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="container">
+    <a class="nav__mark" href="#top">sero</a>
+    <ul>
+      <li><a href="#roasters">Roasters</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#story">Story</a></li>
+      <li><a href="#visit">Visit</a></li>
+    </ul>
+    <a class="btn nav__dir" href="https://www.google.com/maps/search/?api=1&amp;query=Sero+Speciality+Coffee+Indira+Nagar+Gachibowli+Hyderabad" target="_blank" rel="noopener">Directions</a>
+    <details class="mnav" id="mnav">
+      <summary aria-label="Menu"><span class="mnav__open">Menu</span><span class="mnav__close">Close</span></summary>
+      <nav class="mnav__sheet" aria-label="Main">
+        <a href="#roasters">Roasters</a>
+        <a href="#menu">Menu</a>
+        <a href="#story">Story</a>
+        <a href="#visit">Visit</a>
+        <a href="tel:+919581824219">Call the bar</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="frame" data-slot="hero" data-alt="A V60 pour-over on the Sero board, the park behind">
+      <img src="images/japanese-1600.jpg" srcset="images/japanese-800.jpg 800w, images/japanese-1600.jpg 1600w" sizes="100vw" width="1600" height="2400" alt="A pour-over being served on a wooden board outdoors, with coffee beans and leaves around it" fetchpriority="high">
+    </div>
+    <div class="container">
+      <div>
+        <h1 id="hero-title"><span>Espresso</span><span>yourself</span></h1>
+        <p class="hero__sub">Experimental coffees from rotating roasters, across from the park.</p>
+        <div class="actions">
+          <a class="btn btn--leaf" href="#menu">View the menu</a>
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Sero+Speciality+Coffee+Indira+Nagar+Gachibowli+Hyderabad" target="_blank" rel="noopener">Get directions</a>
+        </div>
+      </div>
+      <aside class="board" aria-label="Currently pouring">
+        <p class="board__label">Currently pouring</p>
+        <p class="board__roaster" id="pour-roaster">DAK Coffee Roasters</p>
+        <p class="board__notes" id="pour-notes">Ask at the bar for this week’s origin and notes.</p>
+        <div class="cookies" aria-hidden="true"><i></i><i></i></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="roasters" id="roasters" aria-labelledby="roasters-title">
+    <div class="container">
+      <div class="roasters__lead">
+        <h2 id="roasters-title">One bar, many roasters</h2>
+        <p>Micro-lots rotate through the grinder from Indian and international roasters.</p>
+      </div>
+      <ul class="names" id="names">
+        <li data-r="DAK Coffee Roasters">DAK Coffee Roasters <small>on the bar</small></li>
+        <li data-r="7000Steps">7000Steps <small>on the bar</small></li>
+        <li data-r="Roast Coffee Roasters">Roast Coffee Roasters <small>on the bar</small></li>
+        <li data-r="Datura">Datura <small>on the bar</small></li>
+        <li data-r="Small Batch">Small Batch <small>on the bar</small></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="menu" id="menu" aria-labelledby="menu-title">
+    <div class="container">
+      <div class="menu__head">
+        <h2 id="menu-title">The menu</h2>
+        <div class="search">
+          <label for="q">Find a drink or a bite</label>
+          <input id="q" type="search" placeholder="Try cold brew, bagel or V60" autocomplete="off">
+        </div>
+      </div>
+      <div class="cats" id="cats">
+        <div class="cat">
+          <h3>Brews</h3>
+          <ul>
+            <li><b>V60 Pour Over</b><span class="price">₹249</span><p>Rotating single-origin beans from DAK, 7000Steps and Small Batch</p></li>
+            <li><b>Americano</b><span class="price">₹149</span><p>Espresso topped with hot water</p></li>
+            <li><b>Aero Cano</b><span class="price">₹189</span><p>Aeropress brew served over ice</p></li>
+          </ul>
+        </div>
+        <div class="cat">
+          <h3>Signature and cold</h3>
+          <ul>
+            <li><b>Pistachio Kunafa Cold Brew</b><span class="price price--ask">Ask at the bar</span><p>Bold cold brew under pistachio kunafa sweet foam</p></li>
+            <li><b>Apple Cinnamon Crunch</b><span class="price price--ask">Ask at the bar</span><p>In-house apple cinnamon syrup, crumble and a dehydrated apple slice</p></li>
+            <li><b>Coconut Espresso</b><span class="price">₹249</span><p>Double espresso layered over chilled coconut water</p></li>
+            <li><b>Iced Latte</b><span class="price">₹229</span><p>Espresso and cold milk over ice</p></li>
+          </ul>
+        </div>
+        <div class="cat">
+          <h3>Café bites</h3>
+          <ul>
+            <li><b>Crispy Chicken Bagel Burger</b><span class="price price--ask">Ask at the bar</span><p>A freshly toasted bagel with crispy chicken and chips</p></li>
+            <li><b>Balti Murg</b><span class="price">₹399</span><p>A savoury non-veg plate</p></li>
+          </ul>
+        </div>
+      </div>
+      <p class="empty" id="empty" hidden>Nothing by that name yet. Ask the barista about a Chef’s Special.</p>
+      <div class="menu__note">
+        <div class="cookies" aria-hidden="true"><i></i><i></i></div>
+        <p>Most drinks arrive on our engraved wooden board, with two small butter cookies.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="craft" aria-labelledby="craft-title">
+    <div class="container">
+      <h2 id="craft-title">How it gets in the cup</h2>
+      <div class="craft__grid">
+        <article class="tool">
+          <div class="frame" data-slot="espresso" data-alt="The Nuova Simonelli at Sero"><img src="images/shot-800.jpg" width="800" height="600" loading="lazy" alt="A double espresso pouring from a naked portafilter into a white cup"></div>
+          <h3>Nuova Simonelli</h3>
+          <p>The espresso machine behind every americano, iced latte and coconut espresso.</p>
+        </article>
+        <article class="tool">
+          <div class="frame" data-slot="v60" data-alt="A V60 pour-over at Sero"><img src="images/v60-800.jpg" width="800" height="643" loading="lazy" alt="Coffee blooming in a white V60 dripper"></div>
+          <h3>V60, by hand</h3>
+          <p>Precision pour-overs, measured and timed for each single origin.</p>
+        </article>
+        <article class="tool">
+          <div class="frame" data-slot="specials" data-alt="A Chef’s Special at Sero"><img src="images/aero-800.jpg" width="800" height="1067" loading="lazy" alt="An Aeropress brewing over a mug on a wooden table"></div>
+          <h3>Chef’s Specials</h3>
+          <p>Off-menu pairings the barista dreams up. Ask what is on today.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="story" id="story" aria-labelledby="story-title">
+    <div class="container">
+      <div>
+        <h2 id="story-title">Two friends, one tiny corner</h2>
+        <p>Sero opened in late 2025, after years of coffee pop-ups and experiments by <a href="https://www.instagram.com/wonky_voyager/" target="_blank" rel="noopener">@wonky_voyager</a> and <a href="https://www.instagram.com/shashikirancb/" target="_blank" rel="noopener">@shashikirancb</a>. A minimal bar, across from the park.</p>
+      </div>
+      <div class="sqft"><div><b>150 to 200</b><span>square feet, and that is the whole café</span></div></div>
+    </div>
+  </section>
+
+  <section class="visit" id="visit" aria-labelledby="visit-title">
+    <div class="container">
+      <div>
+        <h2 id="visit-title">Find the corner by the park</h2>
+        <p class="visit__addr">Vinayak Nagar, Indira Nagar, Gachibowli, Hyderabad 500032</p>
+        <div class="actions">
+          <a class="btn btn--leaf" href="https://www.google.com/maps/search/?api=1&amp;query=Sero+Speciality+Coffee+Indira+Nagar+Gachibowli+Hyderabad" target="_blank" rel="noopener">Get directions</a>
+          <a class="btn" href="https://wa.me/919581824219" target="_blank" rel="noopener">WhatsApp +91 95818 24219</a>
+        </div>
+        <ul class="chips" aria-label="Good to know">
+          <li>Free Wi-Fi</li><li>Laptop friendly</li><li>Dogs welcome, inside and out</li><li>Park-side seating</li><li>Free parking</li>
+        </ul>
+      </div>
+      <div>
+        <dl class="hours" id="hours">
+          <div data-d="1"><dt>Monday</dt><dd>2 PM to 11 PM</dd></div>
+          <div data-d="2,3,4,5,6,0"><dt>Tuesday to Sunday</dt><dd>11 AM to 11 PM</dd></div>
+        </dl>
+        <p class="visit__deliver">Delivery and takeaway start at 9 AM every day, on Zomato and Swiggy.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p class="footer__mark">sero</p>
+    <ul>
+      <li><a href="https://www.instagram.com/cafe_sero/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="tel:+919581824219">Call</a></li>
+      <li><a href="#menu">Menu</a></li>
+    </ul>
+    <p class="credits" data-credits>Stand-in photographs via Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Japanese_Iced_Coffee.jpg">Robijuniarta</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Pulling_a_triple_espresso_shot_with_a_naked_portafilter.jpg">massage-techniques</a> (CC BY-SA 2.0), <a href="https://commons.wikimedia.org/wiki/File:Tasty_Coffee_pourover_V60_bloom_2025.jpg">Indigo.udm</a> (CC BY 4.0), <a href="https://commons.wikimedia.org/wiki/File:Aeropress_brew_method.jpg">Bex Walton</a> (CC BY 2.0).</p>
+  </div>
+</footer>
+
+<div class="dock" aria-label="Quick actions">
+  <a class="btn" href="tel:+919581824219">Call</a>
+  <a class="btn btn--leaf" href="https://www.google.com/maps/search/?api=1&amp;query=Sero+Speciality+Coffee+Indira+Nagar+Gachibowli+Hyderabad" target="_blank" rel="noopener">Directions</a>
+</div>
+
+<script>
+/* Edit this each week: what is on the bar. Leave notes empty to show "ask at the bar". */
+window.CURRENTLY_POURING = { roaster: 'DAK Coffee Roasters', notes: '' };
+</script>
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // currently pouring
+  const cp = window.CURRENTLY_POURING || {};
+  if (cp.roaster) document.getElementById('pour-roaster').textContent = cp.roaster;
+  if (cp.notes) document.getElementById('pour-notes').textContent = cp.notes;
+
+  // mobile menu closes on link click and Escape
+  const mn = document.getElementById('mnav');
+  mn.addEventListener('click', (e) => { if (e.target.closest('.mnav__sheet a')) mn.open = false; });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && mn.open) { mn.open = false; mn.querySelector('summary').focus(); } });
+
+  // nav turns solid past the hero
+  const nav = document.getElementById('nav');
+  const hero = document.querySelector('.hero');
+  const small = matchMedia('(max-width: 60rem)');
+  let heroGone = false;
+  const setSolid = () => nav.classList.toggle('is-solid', heroGone || (small.matches && scrollY > 24));
+  new IntersectionObserver(([e]) => { heroGone = !e.isIntersecting; setSolid(); }, { rootMargin: '-80px 0px 0px 0px' }).observe(hero);
+  addEventListener('scroll', setSolid, { passive: true });
+
+  // roaster list: the one on the bar is lit, the rest take turns
+  const names = [...document.querySelectorAll('#names li')];
+  const onBar = names.findIndex((n) => n.dataset.r === cp.roaster);
+  let i = onBar < 0 ? 0 : onBar;
+  names[i].classList.add('is-on');
+  names.forEach((n) => { if (n.dataset.r !== cp.roaster) n.querySelector('small').textContent = 'in rotation'; });
+  if (!reduce) {
+    let t = setInterval(() => { names[i].classList.remove('is-on'); i = (i + 1) % names.length; names[i].classList.add('is-on'); }, 2200);
+    const list = document.getElementById('names');
+    list.addEventListener('pointerenter', () => clearInterval(t));
+    names.forEach((n, k) => n.addEventListener('pointerenter', () => { names[i].classList.remove('is-on'); i = k; n.classList.add('is-on'); }));
+  }
+
+  // menu search
+  const q = document.getElementById('q');
+  const cats = [...document.querySelectorAll('.cat')];
+  const empty = document.getElementById('empty');
+  cats.forEach((c) => c.querySelectorAll('li').forEach((li) => { li.dataset.text = li.textContent.toLowerCase(); }));
+  q.addEventListener('input', () => {
+    const v = q.value.trim().toLowerCase();
+    let any = 0;
+    cats.forEach((c) => {
+      let n = 0;
+      c.querySelectorAll('li').forEach((li) => { const hit = !v || li.dataset.text.includes(v); li.hidden = !hit; n += hit; });
+      c.hidden = !n; any += n;
+    });
+    empty.hidden = !!any;
+  });
+
+  // today's hours
+  const d = String(new Date().getDay());
+  document.querySelectorAll('#hours > div').forEach((r) => { if (r.dataset.d.split(',').includes(d)) r.classList.add('is-today'); });
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="motion.js" defer></script>
+</body>
+</html>
