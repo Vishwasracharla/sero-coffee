@@ -250,3 +250,18 @@ a, button, summary { -webkit-tap-highlight-color: transparent; touch-action: man
 @media (max-width: 40rem) {
   .js-motion .tool .frame { clip-path: inset(0 0 100% 0 round var(--radius-big)); }
 }
+
+/* phones: legible hero. Darker scrim from the bottom, frosted secondary button, soft text shadow */
+@media (max-width: 60rem) {
+  .hero > .frame::after { background: linear-gradient(to top, oklch(14% 0.03 45 / 0.95) 0%, oklch(14% 0.03 45 / 0.9) 50%, oklch(14% 0.03 45 / 0.45) 78%, oklch(14% 0.03 45 / 0.35) 100%); }
+  .hero h1, .hero__sub { text-shadow: 0 2px 18px oklch(10% 0.03 45 / 0.55); }
+  .hero__sub { font-weight: 500; max-width: 24ch; }
+  .hero .btn:not(.btn--leaf) { background: oklch(14% 0.03 45 / 0.45); border-color: var(--color-paper-3); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+}
+/* extras */
+.progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 60; background: var(--color-leaf); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; }
+.ticker { overflow: clip; background: var(--color-ink); color: var(--color-paper-3); padding-block: var(--space-sm); border-block: 1px solid var(--color-rule); }
+.ticker__track { display: flex; width: max-content; gap: var(--space-xl); will-change: transform; }
+.ticker__track span { font: 400 clamp(1.5rem, 5vw, 2.75rem)/1 var(--font-display); white-space: nowrap; display: inline-flex; align-items: center; gap: var(--space-xl); }
+.ticker__track span::after { content: "\2726"; color: var(--color-leaf-soft); font-size: 0.6em; }
+.steam { position: absolute; z-index: 1; width: 90px; height: 90px; border-radius: 50%; background: radial-gradient(circle, oklch(97% 0.01 85 / 0.5), transparent 65%); filter: blur(14px); pointer-events: none; opacity: 0; }

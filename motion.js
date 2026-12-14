@@ -21,7 +21,7 @@
       e.preventDefault();
       if (mn) mn.open = false;
       lenis.start();
-      lenis.scrollTo(el, { offset: -76, duration: 1.4 });
+      lenis.scrollTo(el, { offset: -76, duration: 1.4, force: true });
     }));
     if (mn) mn.addEventListener('toggle', () => { mn.open ? lenis.stop() : lenis.start(); });
   }
@@ -84,6 +84,76 @@
       gsap.to(inner(t), { scale: 1, duration: 1.4, ease: 'power3.out', scrollTrigger: st });
       gsap.to([t.querySelector('h3'), t.querySelector('p')], { opacity: 1, y: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out', scrollTrigger: st });
     });
+  });
+
+
+  // ---- extras: scroll progress, hero char reveal + zoom, steam, roaster ticker, count-up, board sway ----
+  const bar = document.createElement('div');
+  bar.className = 'progress';
+  document.body.appendChild(bar);
+  gsap.to(bar, { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
+
+  // hero headline: letters rise from a mask
+  document.querySelectorAll('.hero h1 span').forEach((line) => {
+    line.style.animation = 'none';
+    const t = line.textContent;
+    line.innerHTML = [...t].map((ch) => `<i class="ch" style="display:inline-block;overflow:clip;vertical-align:top;padding-bottom:0.12em;margin-bottom:-0.12em"><i style="display:inline-block;font-style:normal">${ch}</i></i>`).join('');
+    line.setAttribute('aria-label', t);
+  });
+  gsap.fromTo('.hero h1 .ch > i', { yPercent: 115, rotate: 8 }, { yPercent: 0, rotate: 0, duration: 1.1, ease: 'power4.out', stagger: 0.035, delay: 0.15 });
+  gsap.fromTo('.hero > .frame img', { scale: 1.25 }, { scale: 1.02, duration: 2.4, ease: 'power3.out' });
+  gsap.to('.hero > .frame img', { scale: 1.12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+
+  // steam wisps rising off the cup
+  const hero = document.querySelector('.hero');
+  for (let i = 0; i < 5; i++) {
+    const s = document.createElement('i');
+    s.className = 'steam';
+    s.style.left = `${52 + Math.random() * 22}%`;
+    s.style.top = `${38 + Math.random() * 10}%`;
+    hero.appendChild(s);
+    gsap.fromTo(s, { y: 40, scale: 0.5, opacity: 0 }, { y: -170, scale: 1.7, opacity: 0.7, duration: 3.6 + Math.random() * 1.6, ease: 'sine.out', repeat: -1, delay: i * 0.8, repeatDelay: 0.2, keyframes: undefined, onRepeat: () => {} });
+    gsap.to(s, { opacity: 0, duration: 1.2, delay: 2.6 + i * 0.8, repeat: -1, repeatDelay: 2.6 + Math.random(), ease: 'none', overwrite: false });
+  }
+
+  // roaster ticker band: drifts on its own and speeds up with scroll
+  const rosters = ['DAK Coffee Roasters', '7000Steps', 'Roast Coffee Roasters', 'Datura', 'Small Batch', 'V60 by hand', 'Espresso yourself'];
+  const band = document.createElement('div');
+  band.className = 'ticker';
+  band.setAttribute('aria-hidden', 'true');
+  const track = document.createElement('div');
+  track.className = 'ticker__track';
+  track.innerHTML = [...rosters, ...rosters, ...rosters, ...rosters].map((r) => `<span>${r}</span>`).join('');
+  band.appendChild(track);
+  hero.after(band);
+  const half = () => track.scrollWidth / 2;
+  let tx = 0, boost = 0;
+  ScrollTrigger.create({ onUpdate: (self) => { boost = gsap.utils.clamp(-14, 14, self.getVelocity() / 140); } });
+  gsap.ticker.add(() => {
+    boost *= 0.92;
+    tx -= 0.7 + Math.abs(boost);
+    if (tx <= -half()) tx += half();
+    gsap.set(track, { x: tx });
+  });
+
+  // the board sways a little as you scroll away from it
+  gsap.to('.board', { y: 36, rotation: 4, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+
+  // 150 to 200 counts up
+  const sq = document.querySelector('.sqft b');
+  if (sq) {
+    const m = sq.textContent.match(/(\d+) to (\d+)/);
+    if (m) {
+      const a = +m[1], b = +m[2], o = { a: 0, b: 0 };
+      const full = sq.textContent;
+      gsap.to(o, { a, b, duration: 2, ease: 'power2.out', scrollTrigger: { trigger: '.sqft', start: 'top 80%' },
+        onUpdate: () => { sq.textContent = `${Math.round(o.a)} to ${Math.round(o.b)}`; }, onComplete: () => { sq.textContent = full; } });
+    }
+  }
+
+  // menu items nudge in from the side as they pass the middle of the screen
+  gsap.utils.toArray('.names li').forEach((li, i) => {
+    gsap.fromTo(li, { x: i % 2 ? 24 : -24 }, { x: 0, ease: 'none', scrollTrigger: { trigger: li, start: 'top 95%', end: 'top 60%', scrub: true } });
   });
 
   const refresh = () => ScrollTrigger.refresh();
